@@ -20,6 +20,14 @@ Die Datei `src/i18n.rs` behandelt Sprachauswahl und Speicherung. Statische Texte
 
 Bei Änderungen an sichtbaren Texten beide Sprachen prüfen. Dazu gehören die Hauptansicht, die Portübersicht, Kontextmenüs, Hinweise, Fehlermeldungen, kopierte Zeilen und die CSV-Überschriften. Das CSV-Trennzeichen bleibt in beiden Sprachen ein Semikolon. Die [deutsche](preview.png) und die [englische Vorschau](../preview.png) basieren auf simulierten Daten. Für den nativen Windows-Test gilt die [Freigabecheckliste](release.md).
 
+## Projektwebsite auf GitHub Pages
+
+Öffne [docs/index.html](../index.html) für die lokale Vorschau direkt im Browser. Die Seite startet auf Englisch und lässt sich auf Deutsch umschalten. Die statische Website benötigt weder einen Build noch externe Skripte. Belasse `docs/.nojekyll` neben der HTML-Datei.
+
+Sobald die Dateien auf GitHub liegen, öffne im Repository **Settings → Pages**. Wähle unter **Source** die Option **Deploy from a branch**. Stelle `main` und `/docs` ein und klicke auf **Save**. Weitere Informationen bietet die [GitHub-Anleitung](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+Bei einer üblichen Projektadresse wie `https://owner.github.io/repository/` erstellt die Seite die Repository-Links aus der URL. Du musst keinen Benutzernamen eintragen. Bei einer eigenen Domain setze in `docs/index.html` den Eintrag `<meta name="github-repository" content="owner/repository">` und ersetze `owner/repository` durch den GitHub-Konto- oder Organisationsnamen und den Namen des Repositorys.
+
 ## Lokale Prüfungen
 
 In der Projektwurzel mit Rust 1.100.1, Cargo, Clippy, rustfmt und Python 3.11 oder neuer ausführen. Für erneute Offline-Builds müssen die Abhängigkeiten bereits lokal vorliegen.

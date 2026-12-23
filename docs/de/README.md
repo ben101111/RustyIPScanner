@@ -39,6 +39,10 @@ CSV-Überschriften und Beschriftungen in kopierten Zeilen folgen der gewählten 
 - Die Windows-Portliste nutzt auf dem eigenen Gerät die lokalen Betriebssystemtabellen. Eine Fernabfrage erfordert eine Bestätigung, Berechtigungen und eindeutiges DNS. Für diesen Schritt werden Windows PowerShell, WinRM und Kerberos verwendet. Eine Firewall kann den Zugriff auf einen lokal gebundenen Port blockieren.
 - RustyIPScanner benötigt keine Installation und fordert keine Rechteerhöhung an. Die Anwendung enthält keinen automatischen Upload und keinen Update-Dienst. Nur ein manueller CSV-Export schreibt Scanergebnisse auf die Festplatte.
 
+## GitHub Pages
+
+Du kannst die [zweisprachige Website](../index.html) direkt im Browser öffnen. Die [Anleitung für GitHub Pages](development.md#projektwebsite-auf-github-pages) erklärt die Veröffentlichung aus dem Ordner `/docs` auf `main`.
+
 ## Dokumentation
 
 [Bedienung und Tastatur](usage.md) · [Entwicklung und Tests](development.md) · [Änderungen](changelog.md) · [Sicherheit](security.md) · [Freigabe](release.md)

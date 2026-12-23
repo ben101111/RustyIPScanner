@@ -17,6 +17,14 @@ The [build script](../scripts/build-gnu.sh) builds offline with the dependencies
 
 The repository includes the compiled MAC registry. Building the executable requires neither Python nor the original IEEE files.
 
+## Project website on GitHub Pages
+
+Open [docs/index.html](index.html) directly in a browser to preview the site. It starts in English and includes a switch to German. The static site needs no build or external scripts. Keep `docs/.nojekyll` alongside the HTML file.
+
+Once the files are on GitHub, open **Settings → Pages** in the repository. Under **Source**, choose **Deploy from a branch**. Select `main` and `/docs`, then click **Save**. See [GitHub’s publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+For standard project URLs such as `https://owner.github.io/repository/`, the site derives the repository links from the URL. No username edits are needed. For a custom domain, set `<meta name="github-repository" content="owner/repository">` in `docs/index.html`, replacing `owner/repository` with the actual GitHub owner and repository name.
+
 ## Run local checks
 
 Use Rust 1.100.1 with Cargo, Clippy and rustfmt, plus Python 3.11 or later. Once Cargo has fetched the dependencies, subsequent checks can run offline.

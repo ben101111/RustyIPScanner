@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="420" viewBox="0 0 460 420">
+  <defs>
+    <pattern id="cells" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect x="9" y="9" width="6" height="6" rx="1.8" fill="#7ab5a5" opacity=".34"/>
+    </pattern>
+    <radialGradient id="fade" cx=".40" cy=".52" r=".56">
+      <stop offset=".12" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="soft"><rect width="100%" height="100%" fill="url(#fade)"/></mask>
+    <rect id="cell" x="-4" y="-4" width="8" height="8" rx="2.4"/>
+    <g id="node">
+      <rect x="-12" y="-12" width="24" height="24" rx="7" fill="#c2efdf" opacity=".75"/>
+      <rect x="-6" y="-6" width="12" height="12" rx="3.6" fill="#30b993"/>
+    </g>
+  </defs>
+  <g mask="url(#soft)">
+    <rect width="100%" height="100%" fill="url(#cells)"/>
+    <g fill="#83d8c0">
+      <use href="#cell" x="36" y="204"/><use href="#cell" x="108" y="132"/>
+      <use href="#cell" x="156" y="228"/><use href="#cell" x="228" y="60"/>
+      <use href="#cell" x="276" y="204"/><use href="#cell" x="300" y="300"/>
+      <use href="#cell" x="180" y="324"/><use href="#cell" x="108" y="324"/>
+      <use href="#cell" x="84" y="252"/><use href="#cell" x="228" y="276"/>
+      <use href="#cell" x="156" y="84"/><use href="#cell" x="324" y="132"/>
+      <use href="#cell" x="252" y="108"/><use href="#cell" x="396" y="180"/>
+    </g>
+    <path d="M-12 276H86Q108 276 108 254V202Q108 180 130 180H206Q228 180 228 158V130Q228 108 206 108H180M108 276H182Q204 276 204 298V314Q204 336 226 336H324" fill="none" stroke="#77cfb9" stroke-width="1.6"/>
+    <use href="#node" x="108" y="276"/><use href="#node" x="228" y="180"/>
+    <use href="#node" x="180" y="108"/><use href="#node" x="204" y="336"/>
+  </g>
+</svg>

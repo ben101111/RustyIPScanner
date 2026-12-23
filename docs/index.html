@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RustyIPScanner is a portable Windows app for discovering local devices, looking up MAC vendors offline and reviewing TCP results. Built in Rust.">
+  <meta name="theme-color" content="#f6fbf9">
+  <!-- Leave empty for a standard GitHub Pages project. On a custom domain, use owner/repository. -->
+  <meta name="github-repository" content="">
+  <title>RustyIPScanner — Local network inventory for Windows</title>
+  <link rel="icon" href="site/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="site/inter-700.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="site/style.css">
+  <script src="site/app.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C8 3 5 4 2 4v15c3-1 6-1 10 1 4-2 7-2 10-1V4c-3 0-6-1-10 2v14"/></symbol>
+    <symbol id="lan" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="6" rx="1.5"/><rect x="2" y="16" width="7" height="6" rx="1.5"/><rect x="15" y="16" width="7" height="6" rx="1.5"/><path d="M12 8v4M5.5 16v-4h13v4"/></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+    <symbol id="rows" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h2M6 17.5h2"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="win" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></symbol>
+  </svg>
+  <a class="skip" href="#main" data-de="Zum Inhalt">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="site/mark.svg" width="34" height="34" alt="">RustyIPScanner</a>
+      <nav aria-label="Navigation">
+        <a href="#preview" data-de="Vorschau">Preview</a>
+        <a href="#features" data-de="Funktionen">Features</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="language js" role="group" aria-label="Language / Sprache">
+        <button type="button" lang="en" aria-label="English" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" lang="de" aria-label="Deutsch" data-lang="de" aria-pressed="false">DE</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="stage">
+      <div class="grid left" aria-hidden="true"></div><div class="grid right" aria-hidden="true"></div>
+      <div class="wrap hero">
+        <div class="meta"><svg aria-hidden="true"><use href="#win"/></svg>Windows x64<span></span><b data-de="Portabel">Portable</b><span></span>v0.5.0-rc.2</div>
+        <h1><span data-de="Dein LAN">Your LAN,</span> <em data-de="auf einen Blick.">at a glance.</em></h1>
+        <p data-de="Erkenne Geräte im lokalen Netzwerk, prüfe erreichbare Dienste und finde MAC-Hersteller offline. Direkt unter Windows, ohne Installation.">Find devices on your local network, check reachable services and look up MAC vendors offline. Runs on Windows without installation.</p>
+        <div class="actions">
+          <a class="primary" data-link="repo" href="#features"><span id="source-label" data-de="Funktionen entdecken">Explore features</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="secondary" data-link="guide" href="usage.md"><svg aria-hidden="true"><use href="#book"/></svg><span data-de="Anleitung">User guide</span></a>
+        </div>
+      </div>
+      <figure class="wrap showcase" id="preview" aria-label="App preview" data-aria-de="Programmvorschau">
+        <div class="toolbar">
+          <div class="views js" role="group" aria-label="Preview / Vorschau">
+            <button type="button" data-view="devices" aria-pressed="true"><svg aria-hidden="true"><use href="#lan"/></svg><span data-de="Geräte">Devices</span></button>
+            <button type="button" data-view="ports" aria-pressed="false"><svg aria-hidden="true"><use href="#rows"/></svg><span data-de="Ports">Ports</span></button>
+          </div>
+          <span class="sample" data-de="Beispieldaten">Sample data</span>
+          <button type="button" class="expand js" aria-label="Enlarge preview" data-aria-de="Vorschau vergrößern"><svg aria-hidden="true"><use href="#zoom"/></svg></button>
+        </div>
+        <a class="screen" href="preview.png" aria-label="Enlarge preview" data-aria-de="Vorschau vergrößern">
+          <img id="shot" src="preview.png" alt="Example device list with a network map and the selected NAS" width="1916" height="997" fetchpriority="high">
+        </a>
+      </figure>
+    </div>
+    <section class="wrap features" id="features" aria-label="Features" data-aria-de="Funktionen">
+      <article>
+        <svg aria-hidden="true"><use href="#lan"/></svg>
+        <h2 data-de="Aktiv oder im Cache?">Active or cached?</h2>
+        <p data-de="Sieh auf der Netzkarte, welche Geräte geantwortet haben und welche nur im Windows-Cache stehen.">See which devices responded and which are only in the Windows cache. The map shows where they sit on your subnet.</p>
+      </article>
+      <article>
+        <svg aria-hidden="true"><use href="#chip"/></svg>
+        <h2 data-de="59.438 MAC-Präfixe">59,438 MAC prefixes</h2>
+        <p data-de="Die integrierte IEEE-Datenbank ordnet MAC-Adressen lokal zu. Zufällige Adressen bleiben ohne Herstellerangabe.">Identify vendors with the built-in IEEE registry. The app flags locally assigned addresses and skips the vendor lookup for them.</p>
+      </article>
+      <article>
+        <svg aria-hidden="true"><use href="#rows"/></svg>
+        <h2 data-de="Erreichbare Dienste">Reachable services</h2>
+        <p data-de="Wähle ein TCP-Profil, öffne verfügbare Weboberflächen per Doppelklick und exportiere die Ergebnisse als CSV.">Choose a TCP profile, double-click to open available web interfaces and export your results to CSV.</p>
+      </article>
+    </section>
+    <section class="wrap faq" id="faq">
+      <div>
+        <h2 data-de="Häufige Fragen">Common questions</h2>
+        <a class="text-link" data-link="guide" href="usage.md"><span data-de="Zur Anleitung">Read the guide</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <div class="questions">
+        <details open>
+          <summary data-de="Ist die Version für den produktiven Einsatz freigegeben?">Is this version ready for production?</summary>
+          <p data-de="0.5.0-rc.2 ist eine unsignierte Vorabversion. Eine Defender-Meldung zu 0.4.0 ist noch ungeklärt. Der native Windows-Test und die Defender-Prüfung dieser Version stehen aus.">0.5.0-rc.2 is an unsigned release candidate. A Defender detection for 0.4.0 is still unresolved. Native Windows testing and a Defender check of this version are pending.</p>
+          <a class="text-link" data-link="security" href="#faq"><span data-de="Sicherheitshinweise">Security notes</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+        </details>
+        <details>
+          <summary data-de="Welche Netzwerke werden unterstützt?">Which networks does it support?</summary>
+          <p data-de="RustyIPScanner prüft direkt verbundene private IPv4-Netze bis zum lokalen /24-Abschnitt. Nutze das Programm nur in eigenen oder ausdrücklich freigegebenen Netzen.">RustyIPScanner covers directly connected private IPv4 networks up to the local /24. Only use it on networks you own or have permission to manage.</p>
+        </details>
+        <details>
+          <summary data-de="Wo liegen meine Daten?">Where does my data go?</summary>
+          <p data-de="Die Geräteliste bleibt im Arbeitsspeicher, bis du sie exportierst. Die Herstellerabfrage erfolgt offline. Die optionale Namensauflösung nutzt die eingerichteten DNS-Server.">The device list stays in memory unless you export it. Vendor lookup works offline. Optional name resolution can contact your configured DNS servers.</p>
+        </details>
+        <details>
+          <summary data-de="Wie wechsle ich die Sprache in der App?">How do I change the app language?</summary>
+          <p data-de="Klicke unten auf DE / EN oder drücke Strg+Umschalt+L. Du kannst Deutsch, Englisch oder die automatische Auswahl nach Windows-Anzeigesprache verwenden.">Choose DE / EN in the status bar or press Ctrl+Shift+L. Select English, German or automatic selection based on your Windows display language.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="site/mark.svg" width="28" height="28" alt="">RustyIPScanner</a>
+      <a data-link="build" href="development.md" data-de="Entwicklung">Development</a>
+      <a data-link="log" href="development.md" data-de="Änderungen">Changelog</a>
+      <a data-link="security" href="#faq" data-de="Sicherheit">Security</a>
+    </div>
+  </footer>
+  <dialog aria-label="Preview" data-aria-de="Vorschau">
+    <div class="zoom-bar"><span data-de="Vorschau mit Beispieldaten">Preview with sample data</span>
+      <a class="text-link" id="full" href="preview.png" target="_blank" rel="noopener"><span data-de="Originalgröße">Full size</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+      <button type="button" aria-label="Close" data-aria-de="Schließen" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <img id="large" alt="">
+  </dialog>
+</body>
+</html>

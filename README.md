@@ -49,8 +49,12 @@ Choose **DE / EN** in the status bar or press **Ctrl+Shift+L**. **Automatic (Win
 
 CSV headers and copied labels follow the selected language. Both modes use UTF-8 with a byte order mark and a semicolon delimiter.
 
+## GitHub Pages
+
+Open [docs/index.html](docs/index.html) locally to preview the bilingual landing page. To publish it, follow the [GitHub Pages instructions](docs/development.md#project-website-on-github-pages). The site uses local fonts and images and requires no build step.
+
 ## Project information
 
-[Release checklist](docs/release.md) · [Third-party licenses](licenses/) · [Dependency notices](assets/dependencies.txt) · [IEEE sources and checksums](assets/ieee.txt)
+[Release checklist](docs/release.md) · [Third-party licenses](licenses/) · [Dependency notices](assets/dependencies.txt) · [Inter font license](docs/site/Inter-OFL.txt) · [IEEE sources and checksums](assets/ieee.txt)
 
 The project’s own source code has no license assigned yet. The third-party notices apply to their respective components.
