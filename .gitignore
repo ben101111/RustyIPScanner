@@ -1,0 +1,17 @@
+/target/
+/dist/
+*.exe
+*.dll
+*.pdb
+*.csv
+*.tmp
+*.pfx
+*.p12
+*.key
+.env
+.idea/
+.vs/
+.vscode/
+__pycache__/
+Thumbs.db
+.DS_Store

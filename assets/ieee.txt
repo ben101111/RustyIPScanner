@@ -1,0 +1,22 @@
+IEEE Registration Authority
+https://standards.ieee.org/products-programs/regauth/
+Snapshot 2026-12-21
+
+MA-L  24 bits  40756 rows  40753 prefixes
+https://standards-oui.ieee.org/oui/oui.csv
+SHA-256  9da312dccaf9f60a1b4e37fc204cbeffd7e86f0dc54dbc6b8d2896c1ec3b65a3
+
+MA-M  28 bits  6750 rows  6750 prefixes
+https://standards-oui.ieee.org/oui28/mam.csv
+SHA-256  318a07c6a2356628eee885cffc63542f29c80f012ee0482867aeea6dea32f164
+
+MA-S  36 bits  7360 rows  7360 prefixes
+https://standards-oui.ieee.org/oui36/oui36.csv
+SHA-256  e8480aac083a7f6a6e40025706d9886e0922fc99d6c1a6af37463c3211067166
+
+IAB  36 bits  4575 rows  4575 prefixes
+https://standards-oui.ieee.org/iab/iab.csv
+SHA-256  6e71aa3d47f00f19d09cb3b31ce1038de1834703420f0ce4ce111da586f1a533
+
+Total  59438 prefixes  34182 name entries
+oui.bin  410256 bytes  SHA-256  0f88ac3d6226d3dafffe456b0f9794203f14723ad7014bd3e65d3fc485a58358

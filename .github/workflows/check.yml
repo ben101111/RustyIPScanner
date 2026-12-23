@@ -1,0 +1,64 @@
+name: Build and verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RUST_VERSION: '1.100.1'
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  checks:
+    name: Rust tests and offline database
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Configure Rust
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --component rustfmt,clippy
+          rustup override set "$RUST_VERSION"
+      - name: Test without contacting any scan targets
+        run: |
+          cargo fmt --check
+          cargo fetch --locked
+          cargo clippy --locked --offline --all-targets -- -D warnings
+          python3 tests/verify_snapshot.py
+  windows:
+    name: Windows x64 build and desktop startup
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Configure Rust
+        shell: pwsh
+        run: |
+          rustup toolchain install "$env:RUST_VERSION-x86_64-pc-windows-msvc" --profile minimal --component clippy
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          rustup override set "$env:RUST_VERSION-x86_64-pc-windows-msvc"
+      - name: Build and test using the Windows SDK
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%i"
+          if not defined VSROOT exit /b 1
+          call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 || exit /b 1
+          where rc.exe || exit /b 1
+          cargo fetch --locked || exit /b 1
+          cargo clippy --offline --locked --all-targets -- -D warnings || exit /b 1
+          cargo test --offline --locked || exit /b 1
+          cargo build --offline --release --locked || exit /b 1
+      - name: Test Windows PowerShell with simulated DNS and CIM
+        shell: powershell
+        run: .\tests\Test-WindowsInventory.ps1
+      - name: Open and close the window without starting a scan
+        shell: pwsh
+        run: .\tests\Test-WindowsApp.ps1 -Application .\target\release\rustyipscanner.exe
