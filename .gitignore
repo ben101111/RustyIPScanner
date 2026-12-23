@@ -1,5 +1,7 @@
 /target/
 /dist/
+# Keep old Pages downloads and their nested ignore rules out of new commits.
+/docs/downloads/
 *.exe
 *.dll
 *.pdb
@@ -15,3 +17,7 @@
 __pycache__/
 Thumbs.db
 .DS_Store
+# The private review folder is never part of a Pages deployment.
+/Windows-x64/
+/Windows-Review/
+*.exe.sha256

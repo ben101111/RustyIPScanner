@@ -12,8 +12,39 @@ function projectURL(host, path, configured) {
 
 const root = document.documentElement;
 const base = projectURL(location.hostname, location.pathname, document.querySelector('meta[name="github-repository"]').content.trim());
+// This commit predates the download package. Never fall back to a moving branch or release.
+const sourceCommit = "de526eb55c54bdc4ee2160636d435963df006a2e";
 const one = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
+if (base) {
+  const archive = one("#source-archive");
+  archive.href = base + "/archive/" + sourceCommit + ".zip";
+  archive.hidden = false;
+}
+for (const link of all('a[href="#release-status"]')) {
+  link.addEventListener("click", () => { one("#release-status").open = true; });
+}
+// This button only copies the displayed text. It never reads a disk file or the clipboard.
+let copyTimeout;
+function showCopyState(id) {
+  for (const label of all("#copy-hash span")) label.hidden = label.id !== id;
+}
+one("#copy-hash").addEventListener("click", async () => {
+  clearTimeout(copyTimeout);
+  const digest = one("#review-hash");
+  try {
+    await navigator.clipboard.writeText(digest.textContent);
+    showCopyState("copied-label");
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(digest);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    showCopyState("select-label");
+  }
+  copyTimeout = setTimeout(() => showCopyState("copy-label"), 3000);
+});
 const image = one("#shot");
 const dialog = one("dialog");
 let view = "devices";
@@ -100,3 +131,4 @@ dialog.addEventListener("click", event => {
 });
 setLanguage(new URLSearchParams(location.search).get("lang") === "de" ? "de" : "en");
 root.classList.add("ready");
+if (typeof configureWindowsDownload === "function") configureWindowsDownload(base);

@@ -2,7 +2,10 @@
 
 [Overview](../README.md) · [Usage](usage.md) · [Release checklist](release.md) · [German edition](de/development.md)
 
-The executable runs on its own. Use this guide to review the code, build RustyIPScanner or update the offline MAC registry. Run the commands from the repository root.
+> [!WARNING]
+> The [Defender reports](../SECURITY.md) for 0.4.0 and 0.5.0-rc.2 remain unresolved. Windows distribution and the GUI startup test are on hold. Do not launch the application or bypass security controls. Leave flagged files quarantined.
+
+The commands below document the build and verification process. All paths are relative to the repository root.
 
 ## Build the reference executable on Linux
 
@@ -21,6 +24,16 @@ The repository includes the compiled MAC registry. Building the executable requi
 
 Open [docs/index.html](index.html) directly in a browser to preview the site. It starts in English and includes a switch to German. The static site needs no build or external scripts. Keep `docs/.nojekyll` alongside the HTML file.
 
+During the [Microsoft review](../SECURITY.md) the status link shows file details. The public download is disabled. The release tag and checksum fields in the HTML remain empty. A local configuration change or a new GitHub release cannot clear a reported digest. The review state is maintained in this repository. There is no automatic connection to the Microsoft case.
+
+The Windows button supports approved stable releases and explicitly reviewed release candidates. It uses [public release metadata](https://docs.github.com/en/rest/releases/releases#get-a-release-by-tag-name) to check the repository, exact tag, publication status, release type, asset name, nonzero size and SHA-256. A candidate such as `vX.Y.Z-rc.N` requires a GitHub prerelease and the full version in the filename. A stable tag such as `vX.Y.Z` requires a stable release. The website never selects the latest release implicitly. A failed check leaves the download unavailable. A matching digest does not replace a security review.
+
+Run `node --test tests/windows-download.test.js` to test the button with simulated release metadata.
+
+A separate text link offers the source ZIP for commit `de526eb55c54bdc4ee2160636d435963df006a2e`. The snapshot was checked for program binaries and none were found. Keep archives and executables out of `docs/`. Never publish `docs/downloads/`.
+
+Run `python3 tests/verify_pages.py` before pushing to `main`. GitHub Actions also runs this check for archives and executables under `docs/`. Pages publishes from the branch independently of CI, so a failed check cannot block publication.
+
 Once the files are on GitHub, open **Settings → Pages** in the repository. Under **Source**, choose **Deploy from a branch**. Select `main` and `/docs`, then click **Save**. See [GitHub’s publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
 For standard project URLs such as `https://owner.github.io/repository/`, the site derives the repository links from the URL. No username edits are needed. For a custom domain, set `<meta name="github-repository" content="owner/repository">` in `docs/index.html`, replacing `owner/repository` with the actual GitHub owner and repository name.
@@ -33,6 +46,7 @@ Use Rust 1.100.1 with Cargo, Clippy and rustfmt, plus Python 3.11 or later. Once
 cargo fetch --locked
 cargo fmt --check
 cargo clippy --locked --offline --all-targets -- -D warnings
+python3 tests/verify_pages.py
 python tests/verify_snapshot.py
 ```
 
@@ -48,19 +62,14 @@ Run the PowerShell inventory test with simulated DNS and CIM responses to check 
 
 ## Build and test on Windows
 
-Use an x64 developer PowerShell session with the Windows SDK and the Rust MSVC toolchain. The resource compiler `rc.exe` must be on `PATH`. The Windows MSVC build and the native startup test are still pending for this release candidate.
-
-With `x86_64-pc-windows-msvc` as the active target, run the following commands. The last command opens the locally built window, checks that it responds and closes it without starting a scan. Run that check only in an isolated test environment after resolving any security alerts.
+The Windows job uses an x64 developer shell with the Windows SDK, `rc.exe` on `PATH` and the Rust MSVC toolchain. These steps test and compile the code without opening the GUI.
 
 ```powershell
 cargo test --locked
 cargo build --locked --release
-.\tests\Test-WindowsApp.ps1 -Application .\target\release\rustyipscanner.exe
 ```
 
-To select MSVC explicitly, use `cargo build --locked --release --target x86_64-pc-windows-msvc`. The executable then resides at `target\x86_64-pc-windows-msvc\release\rustyipscanner.exe`. Pass that path to the startup test.
-
-The [Build and verify workflow](../.github/workflows/check.yml) runs separate Linux and Windows jobs. It publishes no binaries. MSVC and GNU builds produce different bytes. For a byte-for-byte comparison, use the same toolchain, target libraries, dependencies and build settings.
+The [Build and verify workflow](../.github/workflows/check.yml) runs separate Linux and Windows jobs. The GUI startup test is suspended. All other checks remain active. The workflow publishes no binaries. MSVC and GNU builds produce different bytes. For a byte-for-byte comparison, use the same toolchain, target libraries, dependencies and build settings.
 
 ## Check both interface languages
 

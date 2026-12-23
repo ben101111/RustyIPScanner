@@ -2,6 +2,9 @@
 
 [English](../usage.md) · **Deutsch** · [Projektübersicht](README.md)
 
+> [!WARNING]
+> Der Windows-Download ist ausgesetzt. Starte die gemeldeten Dateien nicht und belasse sie in Quarantäne. Beachte die [Angaben zur Defender-Prüfung](security.md), bevor du diese Anleitung verwendest.
+
 ## Sprache wechseln
 
 Öffne die Sprachauswahl über die Schaltfläche **DE** oder **EN** unten in der Statusleiste. Alternativ drückst du **Strg+Umschalt+L** oder wählst im Optionsmenü **Sprache / Language** beziehungsweise **Language / Sprache**.

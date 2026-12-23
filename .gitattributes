@@ -4,3 +4,4 @@
 *.png binary
 *.ps1 text eol=lf
 *.woff binary
+*.exe binary

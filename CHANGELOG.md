@@ -2,14 +2,18 @@
 
 [Project overview](README.md) · [Deutsch](docs/de/changelog.md)
 
+## Website and release status · 2026-12-23
+
+- Added bilingual status and file details with a copyable SHA-256. The [Microsoft review](SECURITY.md) is in progress. The status button opens those details during review.
+- The direct Windows link checks the version, release type, repository, filename and digest for approved releases. The source archive stays separate.
+- Added tests for pending reviews, draft releases, mismatched checksums, ambiguous assets and release candidates. Application code and build settings are unchanged.
+
 ## 0.5.0-rc.2 · 2026-12-23
 
 - Added English and German throughout the application, including help, errors, CSV headers and clipboard labels. Both CSV formats keep the same column order and semicolon delimiter.
 - Added a language menu in the status bar and options menu. Press **Ctrl+Shift+L** to open it. Switching languages preserves results, searches and the selected device.
 - Added **Automatic (Windows)**. German display languages select German. All others select English. The app saves manual overrides in `%LOCALAPPDATA%\RustyIPScanner\language.txt` and removes the file when automatic mode is restored.
 - Added English and German documentation with matching sample previews. The repository opens in [English](README.md). [German documentation](docs/de/README.md) is available separately.
-
-The Defender report for version 0.4.0 is still open. Native Windows tests and a Defender check of this candidate are pending. See [Security](SECURITY.md).
 
 ## 0.5.0-rc.1 · 2026-12-23
 

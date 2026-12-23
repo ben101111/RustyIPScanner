@@ -14,13 +14,17 @@ env:
 
 jobs:
   checks:
-    name: Rust tests and offline database
+    name: Website files, Rust tests and offline database
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Check GitHub Pages files before testing
+        run: |
+          python3 tests/verify_pages.py
+          node --test tests/windows-download.test.js
       - name: Configure Rust
         run: |
           rustup toolchain install "$RUST_VERSION" --profile minimal --component rustfmt,clippy
@@ -32,7 +36,7 @@ jobs:
           cargo clippy --locked --offline --all-targets -- -D warnings
           python3 tests/verify_snapshot.py
   windows:
-    name: Windows x64 build and desktop startup
+    name: Windows x64 build and unit tests
     runs-on: windows-2025
     timeout-minutes: 20
     steps:
@@ -59,6 +63,4 @@ jobs:
       - name: Test Windows PowerShell with simulated DNS and CIM
         shell: powershell
         run: .\tests\Test-WindowsInventory.ps1
-      - name: Open and close the window without starting a scan
-        shell: pwsh
-        run: .\tests\Test-WindowsApp.ps1 -Application .\target\release\rustyipscanner.exe
+      # Desktop startup is on hold pending review of the Defender reports in SECURITY.md.

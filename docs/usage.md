@@ -2,6 +2,9 @@
 
 [Project overview](../README.md) · [Deutsch](de/usage.md) · [Security notes](../SECURITY.md)
 
+> [!WARNING]
+> The Windows download is on hold. Do not run the flagged files. Keep them quarantined and review the [Defender reports](../SECURITY.md) before using this guide.
+
 Use RustyIPScanner only on local networks you own or have permission to manage. The app runs without installation.
 
 ## Quick start

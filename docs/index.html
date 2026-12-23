@@ -7,16 +7,21 @@
   <meta name="theme-color" content="#f6fbf9">
   <!-- Leave empty for a standard GitHub Pages project. On a custom domain, use owner/repository. -->
   <meta name="github-repository" content="">
+  <!-- Leave both empty until a new Windows build has passed the release review. -->
+  <meta name="windows-release-tag" content="">
+  <meta name="windows-sha256" content="">
   <title>RustyIPScanner — Local network inventory for Windows</title>
   <link rel="icon" href="site/mark.svg" type="image/svg+xml">
   <link rel="preload" href="site/inter-700.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="site/style.css">
-  <script src="site/app.js" defer></script>
+  <link rel="stylesheet" href="site/style.css?v=rc2-review-2">
+  <script src="site/windows.js?v=rc2-review-2" defer></script>
+  <script src="site/app.js?v=rc2-review-2" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C8 3 5 4 2 4v15c3-1 6-1 10 1 4-2 7-2 10-1V4c-3 0-6-1-10 2v14"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="notice" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3 8 8 11 5-3 8-6 8-11V5zM12 7v5m0 4h.01"/></symbol>
     <symbol id="lan" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="6" rx="1.5"/><rect x="2" y="16" width="7" height="6" rx="1.5"/><rect x="15" y="16" width="7" height="6" rx="1.5"/><path d="M12 8v4M5.5 16v-4h13v4"/></symbol>
     <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
     <symbol id="rows" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h2M6 17.5h2"/></symbol>
@@ -29,8 +34,10 @@
     <div class="wrap bar">
       <a class="brand" href="#top"><img src="site/mark.svg" width="34" height="34" alt="">RustyIPScanner</a>
       <nav aria-label="Navigation">
+        <a href="#release-status" data-de="Download">Download</a>
         <a href="#preview" data-de="Vorschau">Preview</a>
         <a href="#features" data-de="Funktionen">Features</a>
+        <a data-link="guide" href="usage.md" data-de="Anleitung">User guide</a>
         <a href="#faq">FAQ</a>
       </nav>
       <div class="language js" role="group" aria-label="Language / Sprache">
@@ -43,12 +50,31 @@
     <div class="stage">
       <div class="grid left" aria-hidden="true"></div><div class="grid right" aria-hidden="true"></div>
       <div class="wrap hero">
-        <div class="meta"><svg aria-hidden="true"><use href="#win"/></svg>Windows x64<span></span><b data-de="Portabel">Portable</b><span></span>v0.5.0-rc.2</div>
+        <div class="meta"><svg aria-hidden="true"><use href="#win"/></svg>Windows x64<span></span><b data-de="Portabel">Portable</b><span></span><b id="windows-version">v0.5.0-rc.2</b></div>
         <h1><span data-de="Dein LAN">Your LAN,</span> <em data-de="auf einen Blick.">at a glance.</em></h1>
         <p data-de="Erkenne Geräte im lokalen Netzwerk, prüfe erreichbare Dienste und finde MAC-Hersteller offline. Direkt unter Windows, ohne Installation.">Find devices on your local network, check reachable services and look up MAC vendors offline. Runs on Windows without installation.</p>
         <div class="actions">
-          <a class="primary" data-link="repo" href="#features"><span id="source-label" data-de="Funktionen entdecken">Explore features</span><svg aria-hidden="true"><use href="#out"/></svg></a>
-          <a class="secondary" data-link="guide" href="usage.md"><svg aria-hidden="true"><use href="#book"/></svg><span data-de="Anleitung">User guide</span></a>
+          <a id="windows-download" class="primary" role="link" aria-disabled="true" aria-describedby="download-status" hidden>
+            <svg aria-hidden="true"><use href="#download"/></svg>
+            <span data-de="Für Windows herunterladen (.exe)">Download for Windows (.exe)</span>
+          </a>
+          <a class="primary" id="review-link" href="#release-status" aria-describedby="download-status">
+            <svg aria-hidden="true"><use href="#notice"/></svg>
+            <span data-de="Status des Windows-Downloads">Windows download status</span>
+          </a>
+          <a class="secondary" data-link="repo" href="#features"><span id="source-label" data-de="Funktionen entdecken">Explore features</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <div id="download-status" aria-live="polite">
+          <div id="availability">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="on-hold" data-de="Microsoft prüft RC2. Der EXE-Download pausiert.">Microsoft is reviewing RC2. The EXE download is paused.</span>
+            <span id="checking" data-de="Release auf GitHub wird geprüft …" hidden>Checking the release on GitHub…</span>
+            <span id="unavailable" data-de="Die Release-Daten auf GitHub lassen sich gerade nicht bestätigen." hidden>Unable to verify the GitHub release right now.</span>
+          </div>
+          <details id="asset-info" hidden>
+            <summary><span id="asset-name"></span> · SHA-256</summary>
+            <code id="asset-hash"></code>
+          </details>
         </div>
       </div>
       <figure class="wrap showcase" id="preview" aria-label="App preview" data-aria-de="Programmvorschau">
@@ -88,9 +114,25 @@
         <a class="text-link" data-link="guide" href="usage.md"><span data-de="Zur Anleitung">Read the guide</span><svg aria-hidden="true"><use href="#out"/></svg></a>
       </div>
       <div class="questions">
-        <details open>
-          <summary data-de="Ist die Version für den produktiven Einsatz freigegeben?">Is this version ready for production?</summary>
-          <p data-de="0.5.0-rc.2 ist eine unsignierte Vorabversion. Eine Defender-Meldung zu 0.4.0 ist noch ungeklärt. Der native Windows-Test und die Defender-Prüfung dieser Version stehen aus.">0.5.0-rc.2 is an unsigned release candidate. A Defender detection for 0.4.0 is still unresolved. Native Windows testing and a Defender check of this version are pending.</p>
+        <details open id="release-status">
+          <summary data-de="Wie ist der Stand des Windows-Downloads?">What’s the status of the Windows download?</summary>
+          <div id="review-summary">
+            <p data-de="Microsoft prüft die unsignierte Vorabversion 0.5.0-rc.2. Defender hatte die EXE in einem früheren ZIP als Trojan:Win32/Wacatac.C!ml gemeldet. Die Bewertung steht noch aus. Bitte die Datei bis zur Klärung nicht starten und gesperrte Kopien in Quarantäne lassen.">Microsoft is reviewing the unsigned 0.5.0-rc.2 release candidate. Defender flagged the EXE in an earlier ZIP as Trojan:Win32/Wacatac.C!ml. A decision is pending. Please do not run the file while the review is open. Leave flagged copies in quarantine.</p>
+            <div class="fingerprint">
+              <strong data-de="Referenzdatei für die Prüfung">Reference file under review</strong>
+              <code id="review-name">RustyIPScanner-0.5.0-rc.2-x64.exe</code>
+              <span class="size" data-de="Windows x64 · 1.050.624 Bytes · Unsigniert">Windows x64 · 1,050,624 bytes · Unsigned</span>
+              <div class="hash-line"><span>SHA-256</span><button class="js" type="button" id="copy-hash" aria-live="polite">
+                <span id="copy-label" data-de="Prüfsumme kopieren">Copy checksum</span>
+                <span id="copied-label" data-de="Kopiert" hidden>Copied</span>
+                <span id="select-label" data-de="Markiert · Strg+C" hidden>Selected · Ctrl+C</span>
+              </button></div>
+              <code id="review-hash">0b193a1f13bf3f2249d6e9e02d3fe10aa03d9c973e826c0fcbf29457c9da60b5</code>
+            </div>
+            <p data-de="Der SHA-256-Wert dient zum Vergleich von Dateien. Er ist kein Sicherheitsnachweis. Das Quellcode-ZIP in der Fußzeile enthält keine EXE.">The SHA-256 checksum lets you compare files. It cannot establish that a file is safe. The source archive linked in the footer contains no EXE.</p>
+          </div>
+          <p id="release-description" data-de="Nach der Freigabe lädt der Windows-Button die EXE direkt aus dem passenden GitHub-Release. Vor dem Download gleicht die Seite Version, Dateiname und SHA-256 mit den Angaben auf GitHub ab.">Once a release is approved, the Windows button downloads the EXE directly from GitHub Releases. The site checks the version, filename and SHA-256 against GitHub’s release metadata first.</p>
+          <p id="release-live" hidden data-de="Die Windows-Schaltfläche lädt die EXE direkt aus dem GitHub-Release. Dateiname und SHA-256 stehen unter dem Button. Bitte beachte auch die Sicherheitshinweise.">The Windows button downloads the EXE directly from the GitHub release. Find the filename and SHA-256 below the button and review the security notes.</p>
           <a class="text-link" data-link="security" href="#faq"><span data-de="Sicherheitshinweise">Security notes</span><svg aria-hidden="true"><use href="#out"/></svg></a>
         </details>
         <details>
@@ -111,6 +153,7 @@
   <footer>
     <div class="wrap bar">
       <a class="brand" href="#top"><img src="site/mark.svg" width="28" height="28" alt="">RustyIPScanner</a>
+      <a id="source-archive" data-de="Quellcode (ZIP)" hidden>Source code (ZIP)</a>
       <a data-link="build" href="development.md" data-de="Entwicklung">Development</a>
       <a data-link="log" href="development.md" data-de="Änderungen">Changelog</a>
       <a data-link="security" href="#faq" data-de="Sicherheit">Security</a>

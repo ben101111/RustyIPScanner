@@ -2,9 +2,12 @@
 
 [English](../development.md) · **Deutsch** · [Projektübersicht](README.md)
 
-Zum Start genügt die EXE. Alle folgenden Pfade und Befehle beziehen sich auf das Stammverzeichnis des Projekts.
+> [!WARNING]
+> Die [Defender-Meldungen](security.md) zu 0.4.0 und 0.5.0-rc.2 sind ungeklärt. Die Auslieferung der Windows-EXE und der Starttest der Oberfläche sind ausgesetzt. Die Anwendung nicht starten und keine Schutzmaßnahmen umgehen. Betroffene Dateien in Quarantäne belassen.
 
-- Der bereitgestellte Build entstand mit Rust 1.100.1, Cargo, dem Ziel x86_64-pc-windows-gnu und MinGW-w64. Die Release-Einstellungen stehen in [Cargo.toml](../../Cargo.toml). [Cargo.lock](../../Cargo.lock) fixiert die Versionen der Rust-Abhängigkeiten.
+Die folgenden Pfade und Befehle dokumentieren den Build und die Prüfungen im Stammverzeichnis des Projekts.
+
+- Der Referenzbuild entstand mit Rust 1.100.1, Cargo, dem Ziel x86_64-pc-windows-gnu und MinGW-w64. Die Release-Einstellungen stehen in [Cargo.toml](../../Cargo.toml). [Cargo.lock](../../Cargo.lock) fixiert die Versionen der Rust-Abhängigkeiten.
 - Unter Linux werden der Rust-Zielstandard, x86_64-w64-mingw32-gcc und x86_64-w64-mingw32-windres benötigt. Für den Referenzbuild nach dem Abrufen der Abhängigkeiten `bash scripts/build-gnu.sh` ausführen. Die Pfade zum lokalen Cargo-Cache werden im Build auf `/cargo` vereinheitlicht. MinGW-w64 wurde mit GCC 14 (POSIX) und Binutils 2.44 verwendet. Die Datei entsteht unter `target/x86_64-pc-windows-gnu/release/rustyipscanner.exe`.
 - Für einen eigenen MSVC-Build mit installiertem Windows SDK ist in einer x64 Native Tools-Konsole mit rc.exe und Rust das Kommando `cargo build --locked --release --target x86_64-pc-windows-msvc` vorgesehen. Dieser alternative Build wurde hier nicht ausgeführt.
 - `cargo test --locked` führt die Tests mit simulierten Netzwerkdaten aus. Für eine SVG-Vorschau kann die Umgebungsvariable RUSTYIPSCANNER_PREVIEW auf ein vorhandenes Verzeichnis zeigen. Die erzeugten Vorschauen verwenden ausschließlich Beispieldaten.
@@ -24,6 +27,16 @@ Bei Änderungen an sichtbaren Texten beide Sprachen prüfen. Dazu gehören die H
 
 Öffne [docs/index.html](../index.html) für die lokale Vorschau direkt im Browser. Die Seite startet auf Englisch und lässt sich auf Deutsch umschalten. Die statische Website benötigt weder einen Build noch externe Skripte. Belasse `docs/.nojekyll` neben der HTML-Datei.
 
+Während der [Microsoft-Prüfung](security.md) zeigt der Statuslink die Dateidaten an. Der öffentliche Download bleibt deaktiviert. Die HTML-Felder für Tag und Prüfsumme bleiben leer. Eine lokale Änderung der Konfiguration oder ein neues Release auf GitHub kann eine offene Meldung zu einer Prüfsumme nicht aufheben. Das Repository verwaltet den Prüfstatus. Es gibt keine automatische Verbindung zum Microsoft-Vorgang.
+
+Die Windows-Schaltfläche unterstützt freigegebene stabile Versionen und ausdrücklich geprüfte Vorabversionen. Sie gleicht Repository, Tag, Veröffentlichungsstatus, Release-Typ, Dateinamen, positive Dateigröße und SHA-256 mit den [öffentlichen Release-Daten](https://docs.github.com/en/rest/releases/releases#get-a-release-by-tag-name) ab. Ein Tag wie `vX.Y.Z-rc.N` erfordert ein GitHub-Prerelease und die vollständige Version im Dateinamen. Ein Tag wie `vX.Y.Z` erfordert ein stabiles Release. Schlägt die Prüfung fehl, bleibt der Download deaktiviert. Die Website wechselt nie automatisch zum neuesten Release.
+
+Mit `node --test tests/windows-download.test.js` lässt sich die Schaltfläche anhand simulierter Release-Metadaten prüfen.
+
+Ein separater Textlink führt zum Quellcode-ZIP für den Commit `de526eb55c54bdc4ee2160636d435963df006a2e`. Bei der Prüfung dieses Stands wurden keine ausführbaren Programmdateien gefunden. Archive und ausführbare Dateien dürfen nicht in `docs/` liegen. `docs/downloads/` niemals veröffentlichen.
+
+Führe vor dem Push auf `main` den Befehl `python3 tests/verify_pages.py` aus. Auch GitHub Actions prüft damit den Ordner `docs/` auf Archive und ausführbare Dateien. GitHub Pages veröffentlicht unabhängig von der CI direkt aus dem Branch. Eine fehlgeschlagene Prüfung verhindert die Veröffentlichung daher nicht.
+
 Sobald die Dateien auf GitHub liegen, öffne im Repository **Settings → Pages**. Wähle unter **Source** die Option **Deploy from a branch**. Stelle `main` und `/docs` ein und klicke auf **Save**. Weitere Informationen bietet die [GitHub-Anleitung](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
 Bei einer üblichen Projektadresse wie `https://owner.github.io/repository/` erstellt die Seite die Repository-Links aus der URL. Du musst keinen Benutzernamen eintragen. Bei einer eigenen Domain setze in `docs/index.html` den Eintrag `<meta name="github-repository" content="owner/repository">` und ersetze `owner/repository` durch den GitHub-Konto- oder Organisationsnamen und den Namen des Repositorys.
@@ -36,6 +49,7 @@ In der Projektwurzel mit Rust 1.100.1, Cargo, Clippy, rustfmt und Python 3.11 od
 cargo fetch --locked
 cargo fmt --check
 cargo clippy --locked --offline --all-targets -- -D warnings
+python3 tests/verify_pages.py
 python tests/verify_snapshot.py
 ~~~
 
@@ -47,15 +61,14 @@ Das Python-Skript kontrolliert den SHA-256-Wert der mitgelieferten Datenbank, li
 
 ## Windows-Build
 
-In der x64-Entwicklerkonsole mit Windows SDK und Rust für MSVC ausführen. Der Ressourcenschritt benötigt rc.exe im Suchpfad. Die letzte Zeile öffnet die selbst erstellte Anwendung, prüft die Fensterreaktion und schließt sie ohne Scan. Nur in einer isolierten Testumgebung und bei unauffälligem Sicherheitsstatus anwenden.
+Der Windows-Job verwendet die x64-Entwicklerkonsole mit Windows SDK, `rc.exe` im Suchpfad und Rust für MSVC. Die folgenden Schritte testen und kompilieren den Code, ohne die Oberfläche zu öffnen.
 
 ~~~powershell
 cargo test --locked
 cargo build --locked --release
-.\tests\Test-WindowsApp.ps1 -Application .\target\release\rustyipscanner.exe
 ~~~
 
-Der [mitgelieferte Workflow](../../.github/workflows/check.yml) setzt die Windows- und Linux-Prüfungen getrennt um. Er veröffentlicht keine Binärdateien. Ein MSVC-Build hat andere Bytes als ein GNU-Build. Für einen Vergleich die gleiche Toolchain, dieselben Zielbibliotheken, dieselben Abhängigkeiten und dieselbe Buildkonfiguration verwenden.
+Der [mitgelieferte Workflow](../../.github/workflows/check.yml) setzt die Windows- und Linux-Prüfungen getrennt um. Der automatische Starttest der Oberfläche ist ausgesetzt. Die übrigen Prüfungen bleiben aktiv. Der Workflow veröffentlicht keine Binärdateien. Ein MSVC-Build hat andere Bytes als ein GNU-Build. Für einen Vergleich die gleiche Toolchain, dieselben Zielbibliotheken, dieselben Abhängigkeiten und dieselbe Buildkonfiguration verwenden.
 
 ## Verzeichnisstand aktualisieren und prüfen
 

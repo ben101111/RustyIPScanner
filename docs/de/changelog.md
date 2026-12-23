@@ -2,6 +2,12 @@
 
 [English](../../CHANGELOG.md) · **Deutsch** · [Projektübersicht](README.md)
 
+## Website und Prüfstatus · 23. Dezember 2026
+
+- Die zweisprachige Website zeigt den Status der [Microsoft-Prüfung](security.md) und die Dateidaten mit kopierbarer Prüfsumme. Während der Prüfung führt der Status-Button zu diesen Angaben.
+- Der direkte Windows-Link gleicht Version, Release-Typ, Repository, Dateinamen und SHA-256 eines freigegebenen Releases mit GitHub ab. Das Quellarchiv hat einen separaten Link.
+- Die neuen Tests decken unter anderem laufende Prüfungen, Entwürfe, abweichende Prüfsummen, doppelte Dateien und Vorabversionen ab. Anwendung und Build-Einstellungen sind unverändert.
+
 ## 0.5.0-rc.2 · 23. Dezember 2026
 
 - Die Oberfläche ist auf Deutsch und Englisch verfügbar. Beim ersten Start folgt sie der Windows-Anzeigesprache. Für andere Anzeigesprachen verwendet sie Englisch.
@@ -9,8 +15,6 @@
 - Die manuelle Wahl speichert `de` oder `en` in `%LOCALAPPDATA%\RustyIPScanner\language.txt`. Die automatische Auswahl entfernt die Datei.
 - Die Beschriftungen im CSV-Export und in kopierten Zeilen folgen der gewählten Sprache. Das CSV-Trennzeichen bleibt das Semikolon.
 - Die [englische Projektseite](../../README.md) und die [deutsche Übersetzung](README.md) zeigen jeweils eine Vorschau mit Beispieldaten.
-
-Die Bewertung der Defender-Meldung zu 0.4.0 sowie die nativen Windows-Tests und die Defender-Prüfung dieses Builds stehen weiterhin aus.
 
 ## 0.5.0-rc.1 · 23. Dezember 2026
 

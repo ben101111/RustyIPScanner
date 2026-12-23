@@ -6,9 +6,8 @@
 
 RustyIPScanner zeigt Geräte im direkt angeschlossenen privaten IPv4-Netz. Die Liste unterscheidet aktuelle Antworten von älteren Einträgen im Windows-Cache. Auf der Netzkarte siehst du die Adressbelegung. In der Seitenleiste findest du den registrierten Inhaber des MAC-Präfixes und die Ergebnisse des gewählten TCP-Profils.
 
-> **Status der Vorabversion**
->
-> Für Version 0.4.0 wurde eine Defender-Erkennung gemeldet. Die Bewertung ist offen. Dieser Build ist unsigniert. Die nativen Windows-Tests und die Defender-Prüfung dieser EXE stehen noch aus. Bei einer Warnung die Datei in Quarantäne belassen, nicht starten und keine Ausnahme einrichten. Beachte die [Sicherheitshinweise](security.md) und die [Freigabecheckliste](release.md).
+> [!IMPORTANT]
+> **Windows x64 · Microsoft-Prüfung läuft.** Die portable EXE der Version 0.5.0-rc.2 ist unsigniert. Der öffentliche Download pausiert nach einer Defender-Meldung. Gesperrte Kopien bitte in Quarantäne lassen. [Prüfstatus und SHA-256](security.md#defender-prüfung) · [Freigabecheckliste](release.md)
 
 ![RustyIPScanner mit ausgewähltem NAS und eingeblendeter Netzkarte](preview.png)
 
@@ -23,13 +22,11 @@ Die Sprachauswahl öffnest du mit **Strg+Umschalt+L**, über die Schaltfläche *
 
 CSV-Überschriften und Beschriftungen in kopierten Zeilen folgen der gewählten Sprache. Die CSV-Dateien verwenden in beiden Sprachen UTF-8 mit BOM und ein Semikolon als Trennzeichen.
 
-## Schnellstart
+## Windows-Download und Quellcode
 
-1. In einem isolierten eigenen oder ausdrücklich freigegebenen Testnetz den Adapter wählen. Beim Start liest RustyIPScanner die lokalen Adapter und die Windows-Nachbartabelle ein.
-2. Unter **Ports** das Profil auswählen. **Web** ist voreingestellt. **Aus** deaktiviert die automatischen TCP-Prüfungen.
-3. **F5** startet die Suche. **Esc** stoppt sie. Die Spalten lassen sich sortieren. **Strg+F** sucht beispielsweise nach einem Gerätenamen, einer MAC-Adresse oder einem erreichbaren Port wie `port:443`.
-4. Eine Zeile auswählen und per Doppelklick die verfügbare Weboberfläche im Standardbrowser öffnen. HTTPS hat Vorrang. Fehlt die Webprüfung, werden zunächst die TCP-Ports 443 und 80 dieses Geräts geprüft. Weiterleitungen und Zertifikatsprüfung übernimmt der Browser.
-5. Mit **Strg+E** die gefilterte Liste in der aktuellen Reihenfolge exportieren. In der Portübersicht wird die Ergebnistabelle des ausgewählten Geräts exportiert. Behandle Exporte und Inhalte der Zwischenablage vertraulich.
+Die [Projektseite](../index.html) zeigt den Prüfstatus, den Dateinamen, die Größe und den SHA-256-Wert. Nach der Prüfung und Freigabe führt der Windows-Button direkt zur passenden EXE auf GitHub Releases. Die Seite startet Downloads nur auf Klick.
+
+Der separate Link **Quellcode (ZIP)** führt zum Commit `de526eb55c54bdc4ee2160636d435963df006a2e`. Das Archiv enthält den RC2-Quellcode ohne EXE. Die aktuelle Website und die Tests für die Veröffentlichung liegen auf `main`.
 
 ## Funktionsumfang und Grenzen
 
